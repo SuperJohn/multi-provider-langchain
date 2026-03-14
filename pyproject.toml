@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-provider-langchain"
+version = "0.1.0"
+description = "LangChain-based multi-provider chat service with web UI and local conversation memory."
+authors = [
+  { name = "Codex Assistant" }
+]
+dependencies = [
+  "fastapi>=0.110.0",
+  "uvicorn[standard]>=0.27.0",
+  "langchain>=0.1.17",
+  "langchain-openai>=0.1.8",
+  "langchain-anthropic>=0.1.4",
+  "langchain-community>=0.0.28",
+  "pydantic>=2.6.1",
+  "pydantic-settings>=2.2.0",
+  "python-dotenv>=1.0.1",
+  "openai>=1.14.0",
+  "anthropic>=0.25.5",
+  "httpx>=0.26.0",
+  "python-multipart>=0.0.9",
+  "orjson>=3.10.0",
+  "aiofiles>=23.2.1",
+  "Pillow>=10.2.0",
+  "websockets>=12.0"
+]
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.2",
+  "pytest-asyncio>=0.23.5",
+  "ruff>=0.2.1",
+  "mypy>=1.8.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LangChain Multi-Provider Chat</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-title">LangChain Orchestrator</span>
+          <span class="brand-subtitle">Anthropic · OpenAI · xAI</span>
+        </div>
+        <div class="provider-selectors">
+          <label>
+            Provider
+            <select id="provider-select"></select>
+          </label>
+          <label>
+            Model
+            <select id="model-select"></select>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="context-toggle" checked />
+            <span>Context Memory</span>
+          </label>
+          <button id="new-conversation-btn" class="secondary">New Conversation</button>
+        </div>
+      </header>
+      <main class="app-main">
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <h2>Conversations</h2>
+            <button id="refresh-conversations" class="linklike">Refresh</button>
+          </div>
+          <ul id="conversation-list" class="conversation-list"></ul>
+        </aside>
+        <section class="workspace">
+          <div class="system-prompt">
+            <label>
+              System Prompt
+              <textarea id="system-prompt-input" rows="2" placeholder="Optional instructions to prepend per conversation"></textarea>
+            </label>
+          </div>
+          <div class="mode-tabs">
+            <button class="mode-tab active" data-mode="chat">Chat</button>
+            <button class="mode-tab" data-mode="canvas">Canvas</button>
+            <button class="mode-tab" data-mode="voice" id="voice-tab" hidden>🎙 Voice</button>
+          </div>
+          <section id="chat-mode" class="mode-view active">
+            <aside id="conversation-summary" class="conversation-summary hidden"></aside>
+            <div id="message-log" class="message-log"></div>
+            <form id="chat-form" class="input-bar">
+              <textarea id="chat-input" rows="3" placeholder="Send a message…"></textarea>
+              <div class="input-actions">
+                <button type="submit" id="chat-send">Send</button>
+              </div>
+            </form>
+          </section>
+          <section id="canvas-mode" class="mode-view">
+            <div class="canvas-toolbar">
+              <label>
+                Stroke
+                <input type="color" id="canvas-color" value="#0b5fff" />
+              </label>
+              <label>
+                Size
+                <input type="range" id="canvas-size" min="2" max="20" value="6" />
+              </label>
+              <input type="text" id="canvas-caption" placeholder="Short caption for the drawing" />
+              <button id="canvas-clear" type="button" class="secondary">Clear</button>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="drawing-canvas" width="800" height="450"></canvas>
+            </div>
+            <div class="input-actions">
+              <button id="canvas-send" type="button">Send Canvas</button>
+            </div>
+          </section>
+          <section id="voice-mode" class="mode-view">
+            <div class="voice-toolbar">
+              <label>
+                Voice
+                <select id="voice-select">
+                  <option value="Eve">Eve (energetic)</option>
+                  <option value="Ara">Ara (warm)</option>
+                  <option value="Rex">Rex (professional)</option>
+                  <option value="Sal">Sal (neutral)</option>
+                  <option value="Leo">Leo (authoritative)</option>
+                </select>
+              </label>
+              <button id="voice-toggle" type="button">Start Voice</button>
+              <span id="voice-status" class="voice-status">Idle</span>
+            </div>
+            <div id="voice-transcript" class="voice-transcript"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <template id="message-template">
+      <article class="message">
+        <header class="message-meta">
+          <span class="message-role"></span>
+          <span class="message-time"></span>
+        </header>
+        <div class="message-content"></div>
+      </article>
+    </template>
+    <script type="module" src="/static/main.js"></script>
+  </body>
+</html>

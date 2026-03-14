@@ -96,7 +96,7 @@ class ProviderManager:
             raise ProviderError(f"Unknown provider: {name}")
         handle = ProviderHandle(config=config, api_key=self.settings.provider_api_key(name))
         provider: BaseProvider
-        if name in {"openai", "xai"}:
+        if name in {"xai"}:
             provider = OpenAICompatibleProvider(handle, self.settings)
         elif name == "anthropic":
             provider = AnthropicProvider(handle, self.settings)

@@ -1,6 +1,6 @@
 # LangChain Multi-Provider Orchestrator
 
-FastAPI + LangChain backend with a lightweight web UI for chatting with multiple LLM providers (Anthropic, OpenAI, xAI). Features:
+FastAPI + LangChain backend with a lightweight web UI for chatting with multiple LLM providers (Anthropic, xAI). Features:
 
 - **Provider/model switching** at runtime via dropdown menus
 - **Three interaction modes:** Chat, Canvas (whiteboard), and Voice (real-time speech with Grok)
@@ -24,7 +24,6 @@ Set API keys (add to `~/.zshrc` or `~/.bashrc` for persistence):
 
 ```bash
 export XAI_API_KEY=xai-...
-export OPENAI_API_KEY=sk-...        # optional
 export ANTHROPIC_API_KEY=sk-ant-... # optional
 export GROK_VOICE_ENABLED=true      # enables the Voice tab
 ```
@@ -91,7 +90,6 @@ multi-provider-langchain/
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `XAI_API_KEY` | For xAI/voice | xAI API key (enables Grok models + voice) |
-| `OPENAI_API_KEY` | For OpenAI | OpenAI API key |
 | `ANTHROPIC_API_KEY` | For Anthropic | Anthropic API key |
 | `GROK_VOICE_ENABLED` | No | Set to `true` to enable the Voice tab |
 | `GROK_VOICE_VOICE` | No | Default voice: `Eve`, `Ara`, `Rex`, `Sal`, or `Leo` |
@@ -107,6 +105,22 @@ Key settings in `AppSettings` (`backend/app/config.py`):
 - `recent_history_messages` — recent messages replayed after summary (default: 6)
 - `default_temperature` — shared default for all providers (default: 0.3)
 - `grok_voice` — voice config (enabled, voice, sample rate, endpoints)
+
+## Model Performance (2026-03-13)
+
+Benchmark: streaming response to "Explain quantum entanglement in exactly 3 sentences." Run via `python tests/test_model_perf.py`.
+
+| Provider | Model | TTFT | Total | Tokens | Tok/s |
+|----------|-------|------|-------|--------|-------|
+| xai | grok-4-1-fast-reasoning | 1,732ms | 2,463ms | 109 | 149.2 |
+| anthropic | claude-sonnet-4-6 | 1,001ms | 3,484ms | 51 | 20.5 |
+| anthropic | claude-opus-4-6 | 1,522ms | 3,099ms | 30 | 19.0 |
+| anthropic | claude-haiku-4-5-20251001 | 439ms | 1,489ms | 39 | 37.1 |
+| xai-voice | grok-realtime (Eve) | 1,447ms | 1,684ms | 3 audio chunks | — |
+
+- **TTFT** = time to first token/audio chunk
+- **Tok/s** = tokens per second (generation phase only)
+- Voice benchmark sends a text prompt and measures audio response latency
 
 ## Architecture Notes
 
